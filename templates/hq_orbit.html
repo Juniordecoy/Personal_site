@@ -1,0 +1,29 @@
+<svg class="orbit" viewBox="-150 -150 300 300" fill="none" aria-hidden="true">
+  <defs>
+    <radialGradient id="aura"><stop stop-color="#31dddf" stop-opacity=".32"/><stop offset="1" stop-color="#19b4dc" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#82ffec"/><stop offset="1" stop-color="#146986"/></linearGradient>
+  </defs>
+  <circle r="148" fill="url(#aura)"/>
+  <g stroke="#356574">
+    <circle r="132" stroke-dasharray="1 6"/><circle r="117"/><circle r="97" stroke-dasharray="3 4"/><circle r="81"/>
+    <path d="M-145 0H145M0 -145V145" stroke-dasharray="2 5"/>
+    {% for i in range(60) %}<path transform="rotate({{ i*6 }})" d="M0 -117v{{ 10 if i%5==0 else 4 }}"/>{% endfor %}
+  </g>
+  <g class="spin" stroke="#6df7df" stroke-width="2">
+    <circle r="123" stroke-dasharray="92 18 9 267"/>
+    <circle r="85" stroke-dasharray="20 114"/>
+  </g>
+  {% for agent in agents %}
+  <g transform="rotate({{ 360 * loop.index0 / loop.length + 25 }}) translate(0 -117)">
+    <circle r="10" fill="#0a1822" stroke="#457780"/>
+    <circle r="4" fill="{{ '#65ffe0' if agent.status=='online' else '#899eb6' }}"/>
+  </g>
+  {% endfor %}
+  {% for y in [23,0,-23] %}
+  <g transform="translate(0 {{ y }})" stroke="{{ '#ff995c' if y==0 else '#71efeb' }}">
+    <path d="M-53 0 0 28 53 0V8L0 36 -53 8Z" fill="#102936"/>
+    <path d="M-53 0 0 -28 53 0 0 28Z" fill="{{ '#ff8347' if y==0 else 'url(#glass)' }}" fill-opacity=".85"/>
+    <path d="M0 28v8M-30 0 0 -16 30 0 0 16Z"/>
+  </g>
+  {% endfor %}
+</svg>

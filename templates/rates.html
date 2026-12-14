@@ -1,0 +1,28 @@
+{% extends 'public.html' %}
+{% set page = 'Services' %}
+{% set summary = 'Project rates for 2D plans, 3D floor plans, furnished renderings and site photography in Central Pennsylvania.' %}
+{% block body %}
+<section class="wrap section rates">
+  <p class="tag">Project guide</p>
+  <h1>Services <em>&amp; rates.</em></h1>
+  <p class="lead">I take on select website projects and occasional home visualizations. Use these prices to plan your budget, then get in touch to confirm scope and availability.</p>
+  <a class="button" href="{{ url_for('contact') }}">Request a quote ↗</a>
+</section>
+<section class="paper"><div class="wrap section rates">
+  <small>01 / Software</small>
+  <h2>Website development</h2>
+  <p>New builds and updates are quoted individually. Tell me what you need the site to do, what you already have and your target date.</p>
+  {% for heading, rows in [
+    ('2D plans', [('Partial plan','$25–$35'),('Black and white floor plan','$40'),('Color floor plan','$45')]),
+    ('3D floor plans',[('Single room up to 300 sq ft','$90–$250'),('Whole floor up to 1,200 sq ft','$200–$600'),('Large or open plan','$0.50 / sq ft')]),
+    ('Furnished 3D stills',[('Single room','$125–$300'),('Whole floor','$250–$750'),('Large or open plan','$0.65 / sq ft')]),
+    ('Site photography',[('Before construction · 10–20 photos','$80–$100'),('Construction progress · per visit or four weekly visits','$100–$500')]),
+    ('Additional fees',[('Same-day service, when available','$50'),('Round-trip travel within 20 miles','Included'),('Round-trip travel beyond 20 miles','$1 / mile')])
+  ] %}
+    <article><small>0{{ loop.index + 1 }} / Rates</small><h3>{{ heading }}</h3>
+      <dl>{% for service, price in rows %}<div><dt>{{ service }}</dt><dd>{{ price }}</dd></div>{% endfor %}</dl>
+    </article>
+  {% endfor %}
+  <div class="actions"><a class="button" href="/contact">Discuss a project ↗</a><a class="line" href="/work#spaces">View renderings</a></div>
+</div></section>
+{% endblock %}

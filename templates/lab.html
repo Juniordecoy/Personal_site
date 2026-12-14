@@ -1,0 +1,22 @@
+{% extends 'public.html' %}
+{% set page = 'Lab' %}
+{% set summary = 'Try a studio booking tool with fictional sessions. Move a booking, spot overlaps and export the updated schedule.' %}
+{% block head %}<script src="/static/js/scheduler.js" defer></script>{% endblock %}
+{% block body %}
+<section class="wrap section">
+  <p class="tag">Lab / Experiment 01</p><h1>Studio <em>scheduler.</em></h1>
+  <p class="lead">Lighting and Portraits overlap. Move Portraits to Room B or change its start time. Watch the schedule update as you work.</p>
+</section>
+<section class="paper"><div class="wrap section">
+  <noscript>Enable JavaScript to edit these fictional bookings.</noscript>
+  <div id="scheduler" hidden>
+    <div class="bar"><h2>Day sheet</h2><small>Fictional data / 24-hour time</small></div>
+    <p id="metrics" role="status"></p>
+    <div class="bar tools"><label>Show <select id="filter"><option>All rooms</option><option>Room A</option><option>Room B</option><option>Conflicts</option></select></label>
+      <div><button id="reset">Reset</button> <button id="export">Export all CSV ↓</button></div>
+    </div>
+    <div id="bookings"></div>
+    <p>Changes stay in this tab until you reset or reload the page. Conflict checks include sessions hidden by the filter.</p>
+  </div>
+</div></section>
+{% endblock %}

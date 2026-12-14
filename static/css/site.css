@@ -161,6 +161,20 @@ a:hover{text-decoration:underline}
   display:inline-block;
 }
 
+.home-cta-photo-real{
+  background:#91AEC1;
+  border-radius:16px;
+  padding:60px 40px;
+  margin:40px auto;
+}
+
+.home-cta-backend{
+  background:#B796AC;
+  border-radius:16px;
+  padding:60px 40px;
+  margin:40px auto;
+}
+
 /* ---------------- SERVICES PAGE ---------------- */
 .service-section {
   background: var(--card);
@@ -491,3 +505,349 @@ a:hover{text-decoration:underline}
 #lightbox-overlay[hidden]{display:none !important;}
 
 .hidden{ display:none; }
+
+/* --- Login Page --- */
+.login-wrap{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:60vh;
+}
+
+.login-card{
+  width:100%;
+  max-width:420px;
+  background:var(--card);
+  color:var(--ink);
+  padding:32px;
+  border-radius:var(--radius);
+  box-shadow:0 4px 18px rgba(0,0,0,.25);
+  text-align:center;
+}
+
+.login-card p{
+  color:var(--muted);
+  margin-bottom:24px;
+}
+
+.login-form{
+  display:grid;
+  gap:14px;
+  text-align:left;
+}
+
+.login-form label{
+  font-weight:600;
+}
+
+.login-form input{
+  width:100%;
+  background:#0e1217;
+  border:1px solid #1f2630;
+  color:var(--ink);
+  padding:12px 14px;
+  border-radius:10px;
+  font-size:1rem;
+}
+
+.login-form input:focus{
+  border-color:var(--brand);
+  outline:none;
+  box-shadow:0 0 0 1px var(--brand);
+}
+
+.login-form .btn{
+  margin-top:8px;
+}
+
+.site-header .wrap {
+    max-width: none;
+    width: 100%;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+/* --- agent cards --- */
+.ai-control-shell {
+    display: flex;
+    min-height: 70vh;
+}
+
+.ai-sidebar {
+    width: 280px;
+    padding: 20px;
+    background: #303841;
+}
+
+.ai-workspace {
+    flex: 1;
+    padding: 30px;
+    background: #F5EEDC;
+}
+
+.ai-agent-card {
+    margin-bottom: 14px;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.45);
+}
+
+.ai-agent-card-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.ai-agent-card p {
+    margin: 6px 0;
+    font-size: 13px;
+}
+
+.ai-review-strip {
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.16);
+}
+
+.ai-review-strip strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+
+.agent-status-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 8px;
+    border-radius: 50%;
+}
+
+.status-online {
+    background: #4CAF50;
+}
+
+.status-idle {
+    background: #FFC107;
+}
+
+.status-planned {
+    background: #757575;
+}
+
+.status-offline {
+    background: #F44336;
+}
+
+.agent-status-badge {
+    padding: 2px 2px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.agent-status-badge.status-online {
+    background: rgba(76, 175, 80, 0.40);
+    color: #81C784;
+}
+
+.agent-status-badge.status-idle {
+    background: rgba(255, 193, 7, 0.40);
+    color: #FFD54F;
+}
+
+.agent-status-badge.status-planned {
+    background: rgba(117, 117, 117, 0.40);
+    color: #BDBDBD;
+}
+
+.agent-status-badge.status-offline {
+    background: rgba(244, 67, 54, 0.40);
+    color: #EF9A9A;
+}
+
+/* --- master room layout --- */
+.operations-room-layout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.room-station {
+    min-height: 140px;
+    padding: 18px;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 14px;
+    background: rgba(255,255,255,0.04);
+}
+
+.room-station h3 {
+    margin-top: 0;
+}
+
+.ai-room-canvas {
+    position: relative;
+    min-height: 750px;
+
+    background-image: url("/static/images/control_center_bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.agent-room {
+    position: absolute;
+
+    width: 320px;
+    height: 320px;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+    color: white;
+}
+
+.operations-room {
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background-image: url("/static/images/agent_room_bgs/room_placeholder_001.png");
+}
+
+.operations-console {
+    top: 50%;
+    left: 46%;
+}
+
+.operations-board {
+    top: 39%;
+    left: 10%;
+}
+
+.task-dispatch {
+    bottom: 10%;
+    left: 12%;
+}
+
+.approval-desk {
+    bottom: 10%;
+    right: 14%;
+}
+
+.email-room {
+    top: 40px;
+    left: 18%;
+
+    background-image: url("/static/images/agent_room_bgs/room_placeholder_002.png");
+}
+
+.communications-department {
+    top: 50%;
+    left: 46%;
+}
+
+.inbox-monitor {
+    top: 39%;
+    left: 10%;
+}
+
+.message-classifier {
+    bottom: 10%;
+    left: 12%;
+}
+
+.priority-queue {
+    bottom: 10%;
+    right: 14%;
+}
+
+.draft-desk {
+    top: 40px;
+    left: 80%;
+}
+
+.map-room {
+    position: absolute;
+    min-width: auto;
+    min-height: auto;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.85);
+    background: rgba(255,255,255,0.25);
+}
+
+.map-room span {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.agent-token {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: yellow;
+    border: 2px solid black;
+}
+
+.agent-token span {
+    position: absolute;
+    top: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+}
+
+.location-home {
+    top: 20%;
+    left: 50%;
+}
+
+.location-event_board {
+    top: 42%;
+    left: 14%;
+}
+
+.location-task_queue {
+    top: 86%;
+    left: 16%;
+}
+
+.location-approval_terminal {
+    top: 86%;
+    left: 82%;
+}
+
+.location-master_core {
+    top: 53%;
+    left: 49%;
+}

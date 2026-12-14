@@ -1,0 +1,16 @@
+main{max-width:1080px}
+section,nav{margin-top:24px}
+main nav,form,.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start}
+[aria-current],summary,[role=alert]{color:var(--amber)}
+[aria-current]{border-color:currentColor}
+p{margin:12px 0}
+article{border-top:1px solid var(--edge);padding:22px 0}
+h2{margin-bottom:16px}
+h3{color:inherit;text-transform:none;letter-spacing:normal;font:600 19px/1.4 "Segoe UI",sans-serif;margin:12px 0}
+time{font-size:13px;color:var(--muted)}
+form{align-items:center}
+button{cursor:pointer}
+button:hover{border-color:var(--mint)}
+summary{padding:8px 0}
+.action{white-space:normal}
+code{color:var(--mint)}
