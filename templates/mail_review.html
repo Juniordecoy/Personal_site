@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Inbox review · Automation HQ</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='css/hq.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='css/mail.css') }}">
+</head>
+<body>
+<header><a class="brand" href="{{ url_for('ai_dashboard') }}">← Automation HQ</a><a class="action" href="{{ url_for('logout') }}">Sign out ↗</a></header>
+<main>
+  <small class="eyebrow">Communications / Email agent</small>
+  <h1>Inbox review<span>.</span></h1>
+  <p>Scheduled checks at midnight, 6 AM, noon and 6 PM Eastern while the local worker runs.</p>
+  {% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
+  {% if settings.error %}<p role="alert">Scan interrupted ({{ settings.error }}). Results may be incomplete. Check the worker.</p>{% endif %}
+  {% if not settings.last_scan %}
+    <section><h2>Ready for setup</h2>
+    <p>In the PyCharm terminal, run <code>python mail_worker.py connect</code> and then <code>python mail_worker.py preview</code>. Refresh this page to inspect the results before enabling filing.</p></section>
+  {% else %}
+    <section>
+      <div class="row"><h2>{{ settings.account }}</h2><span class="badge">{{ settings.mode }}</span></div>
+      <p>Last completed scan · {{ settings.last_scan|replace('T',' ')|replace('+00:00',' UTC') }} · Sender threshold {{ settings.threshold }}</p>
+      <p>Flags are suggestions from Gmail labels and keyword rules. Check the original in Gmail before approving Trash. Approval takes effect on the next filing run.</p>
+    </section>
+    <nav aria-label="Mail filters">
+      {% for key, count in counts.items() %}
+        <a class="action" href="{{ url_for('.inbox',view=key) }}" {% if key==view %}aria-current="page"{% endif %}>{{ key }} · {{ count }}</a>
+      {% endfor %}
+    </nav>
+    <section>
+      <h2>{{ view }}</h2>
+      {% for item in items %}
+      <article>
+        <div class="row"><small>{{ item.sender or 'Unverified sender' }}</small><time>{{ item.date }}</time></div>
+        <h3>{{ item.subject or '(No subject)' }}</h3>
+        <p>{{ item.category }} · {{ item.reason }}{% if item.unread %} · Unread at scan{% endif %}</p>
+        <p>{{ item.disposition|capitalize }}{% if item.folder %} · {{ item.folder }}{% endif %}{% if item.decision %} · {{ item.decision }}{% endif %}</p>
+        <form method="post">
+          {{ form.csrf_token(id='review-' ~ loop.index) }}
+          <input type="hidden" name="id" value="{{ item.id }}">
+          <a class="action" href="https://mail.google.com/mail/?authuser={{ settings.account|urlencode }}#all/{{ item.id|urlencode }}" target="_blank" rel="noopener noreferrer">Open Gmail ↗</a>
+          {% if item.decision in ['approved','keep'] %}
+            <button class="action" name="action" value="undo">Undo decision</button>
+          {% elif item.disposition in ['filed','inbox','planned'] %}
+            <button class="action" name="action" value="keep">Keep</button>
+            {% if item.category in ['Possible spam','Promotions'] and not item.protected %}
+            <details><summary>Request Trash</summary>
+              <button class="action" name="action" value="approved">Approve moving this message to Trash</button>
+            </details>
+            {% endif %}
+          {% endif %}
+        </form>
+      </article>
+      {% else %}<p>No messages in this view.</p>{% endfor %}
+      <footer>
+        {% if page>1 %}<a href="{{ url_for('.inbox',view=view,page=page-1) }}">← Previous</a>{% endif %}
+        {% if page*30 < counts[view] %}<a href="{{ url_for('.inbox',view=view,page=page+1) }}">Next →</a>{% endif %}
+      </footer>
+    </section>
+  {% endif %}
+</main>
+</body>
+</html>

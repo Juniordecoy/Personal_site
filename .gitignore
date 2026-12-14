@@ -15,6 +15,7 @@ Icon
 # People have already very handy .gitignore templates for Python projects.
 # Below is this one here: https://github.com/github/gitignore/blob/main/Python.gitignore
 # Byte-compiled / optimized / DLL files
+/private_mail/
 __pycache__/
 *.py[cod]
 *$py.class
@@ -169,3 +170,6 @@ dmypy.json
 cython_debug/
 
 #8BYkEfBA6O6donzWlSihBXox7C0sKR6b
+
+credentials/
+token.json

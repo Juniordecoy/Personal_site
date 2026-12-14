@@ -1,62 +1,34 @@
-{% extends "base.html" %}
-
-{% block title %}Changing Form — 3D Renders, Plans, Drone{% endblock %}
-{% block meta_desc %}Photo-real 3D visuals, accurate 2D plans, and drone media for contractors and homeowners in Central PA.{% endblock %}
-
-{% block content %}
-<section class="hero">
-  <video autoplay muted loop playsinline class="hero-video">
-    <source src="/static/images/clouds.mp4" type="video/mp4">
-  </video>
-  <div class="hero__overlay">
-    <h1>Changing Form</h1>
-    <p>3D Renderings • Work Site Photography • Video Creation</p>
-    <a class="btn" href="/contact">Get a free quote</a>
+{% extends "public.html" %}
+{% set summary = "Eduardo Rodriguez Jr. builds web tools for everyday operations and creates 3D mockups for home renovations in York, Pennsylvania." %}
+{% block head %}<script defer src="{{ url_for('static', filename='js/pergola.js') }}"></script>{% endblock %}
+{% block body %}
+<section class="wrap hero">
+  <div>
+    <p class="tag">Eduardo Rodriguez Jr. &nbsp; / &nbsp; York, PA</p>
+    <h1>Software &amp;<br><em>spaces.</em></h1>
+    <p class="lead">I build web tools for the people running day-to-day operations and create 3D views of homes before renovation begins.</p>
+    <div class="actions"><a class="button" href="/work">Explore projects <span>↗</span></a><a class="line" href="/lab">Try the lab</a></div>
   </div>
+  {% include 'form_study.html' %}
 </section>
-<section class="light-section">
-  <section class="wrap services-cards">
-    <article class="card">
-      <h2>3D Renders & 2D Plans</h2>
-      <ul>
-        <li>Photo-real 3D stills</li>
-        <li>Room/whole-floor layouts</li>
-        <li>Accurate 2D floor plans</li>
-      </ul>
-      <p><a class="btn" href="{{ url_for('services') }}">See services</a></p>
-    </article>
-
-    <article class="card">
-      <h2>Drone & Construction Photos</h2>
-      <ul>
-        <li>Exterior aerial shots</li>
-        <li>Before / during progress</li>
-        <li>Monthly site visits</li>
-      </ul>
-      <p><a class="btn" href="{{ url_for('work') }}">View gallery</a></p>
-    </article>
-
-    <article class="card">
-      <h2>Video & Editing</h2>
-      <ul>
-        <li>Live filming on site</li>
-        <li>1-min social cuts</li>
-        <li>3D fly-throughs</li>
-      </ul>
-      <p><a class="btn" href="{{ url_for('contact') }}">Get a quote</a></p>
-    </article>
-
-  </section>
-
-  <section class="wrap home-cta home-cta-photo-real">
-    <h1>Photo-real 3D & 2D plans for builders</h1>
-    <p>Win approvals faster with clean renders, accurate 2D plans, and drone media.</p>
-    <a class="btn btn-primary" href="{{ url_for('contact') }}">Get a quote</a>
-  </section>
-
-  <section class="wrap home-cta home-cta-backend">
-    <h1>Changing Form Backend</h1>
-    <a class="btn btn-primary" href="{{ url_for('login') }}">Login</a>
-  </section>
-</section>
+<section class="paper"><div class="wrap section">
+  <div class="bar"><h2>Selected work</h2><a class="line" href="/about">About me ↗</a></div>
+  <div class="pair selected-projects">
+    <a class="feature" href="{{ url_for('work', _anchor='software') }}">
+      <div class="preview">{% include 'schedule_art.html' %}</div>
+      <small>01 / Software · Interactive demo</small><h3>Studio scheduler ↗</h3>
+      <p>Find a double booking and move a session to a free room.</p>
+    </a>
+    <a class="feature" href="{{ url_for('work', _anchor='pergola') }}">
+      <div class="preview"><canvas id="pergola-preview" width="1200" height="840" aria-hidden="true"></canvas></div>
+      <small>02 / Interactive design</small><h3>Pergola study ↗</h3>
+      <p>Adjust the sun angle and roof slats to see how shade moves across a patio.</p>
+    </a>
+    <a class="feature" href="{{ url_for('work', _anchor='spaces') }}">
+      <div class="preview"><img src="/static/images/3D_renders/Backside_view_v1.webp" alt="Rendered rear elevation of a home renovation"></div>
+      <small>03 / Architectural visualization</small><h3>Home renovations ↗</h3>
+      <p>Explore a proposed renovation from the backyard to the kitchen.</p>
+    </a>
+  </div>
+</div></section>
 {% endblock %}

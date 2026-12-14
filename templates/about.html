@@ -1,0 +1,23 @@
+{% extends 'public.html' %}
+{% set page = 'About' %}
+{% set summary = 'Meet Eduardo Rodriguez Jr., the self-taught developer and architectural visualization artist behind Changing Form in York, PA.' %}
+{% block body %}
+<section class="wrap section">
+  <p class="tag">About / Changing Form</p>
+  <h1>Eduardo<br><em>Rodriguez Jr.</em></h1>
+  <div class="pair copy">
+    <p class="lead">I started Changing Form to help homeowners see a renovation before anyone picked up a hammer.</p>
+    <div><p>A floor plan can tell you the size of a room. Standing inside a 3D view helps you decide whether the kitchen feels right.</p>
+    <p>Working in operations gave me a different kind of design problem. When someone is filling out a form on a phone, what do they need in front of them? When a schedule changes, who needs to see it?</p>
+    <p>I'm a largely self-taught developer based in York, Pennsylvania. I work with Python, Flask, JavaScript and PostgreSQL, and I still reach for Excel when a spreadsheet suits the job.</p></div>
+  </div>
+</section>
+<section class="paper" id="availability"><div class="wrap section">
+  <h2>Working together</h2>
+  <div class="pair copy">
+    <div><h3>Websites</h3><p>I take on select website builds and updates alongside my full-time work. Tell me who uses your site and what they need to get done.</p></div>
+    <div><h3>3D renderings</h3><p>I occasionally take on residential visualization projects. Tell me about the space, the changes you're considering and your timeline.</p></div>
+  </div>
+  <div class="actions"><a class="button" href="/contact">Discuss a project ↗</a><a class="line" href="{{ url_for('services') }}">Services &amp; rates</a></div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,6 @@
+<div class="chart" aria-hidden="true">
+  <div>STUDIO &nbsp; / &nbsp; 01 <span>09 &nbsp; 10 &nbsp; 11 &nbsp; 12 &nbsp; 13</span></div>
+  {% for label,offset,width in [('Lighting',0,38),('Portraits',26,50),('Interiors',55,40),('Editing',10,38)] %}
+  <div><b style="margin-left:{{ offset }}%;width:{{ width }}%">{{ label }}</b></div>
+  {% endfor %}
+</div>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set title = page ~ ' — Changing Form' if page else 'Changing Form — Software & architectural visualization' %}
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ summary }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ summary }}">
+  <meta property="og:url" content="{{ request.base_url }}">
+  <meta property="og:image" content="{{ url_for('static', filename='images/3D_renders/Backside_view_v1.webp', _external=True) }}">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#141616">
+  <link rel="icon" href="/static/icons/favicon-32x32.png">
+  <link rel="stylesheet" href="/static/css/studio.css">
+  <script src="/static/js/studio.js" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+  <a href="/" class="brand">
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="var(--accent)" stroke-width="3" aria-hidden="true">
+      <path d="M32 4H14Q4 4 4 15V21Q4 31 14 31H17V17H30M32 10H14Q10 10 10 15V21Q10 25 13 25M23 32V23H28"/>
+    </svg>
+    Changing Form
+  </a>
+  <nav aria-label="Main">
+    {% for label, route in [('Projects','work'),('Lab','lab'),('Services','services'),('About','about'),('Contact','contact')] %}
+      <a href="{{ url_for(route) }}" {% if page == label %}aria-current="page"{% endif %}>{{ label }}{% if route == 'contact' %}<span aria-hidden="true"> ↗</span>{% endif %}</a>
+    {% endfor %}
+  </nav>
+</div></header>
+<main id="main">{% block body %}{% endblock %}</main>
+<footer><div class="wrap bar">
+  <span>© Changing Form · York, PA</span>
+  {% set local_test = config.DEBUG and request.remote_addr in ('127.0.0.1', '::1') and request.host.split(':')[0] in ('localhost', '127.0.0.1') %}
+  {% if session.get('ai_logged_in') %}
+    <a class="studio-access" href="{{ url_for('ai_dashboard') }}">AI dashboard ↗</a>
+  {% elif local_test %}
+    <a class="studio-access" href="{{ url_for('login') }}">AI sign in ↗</a>
+  {% endif %}
+  <a href="mailto:junior@changingform.com">junior@changingform.com ↗</a>
+</div></footer>
+</body>
+</html>

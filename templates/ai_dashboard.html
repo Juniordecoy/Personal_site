@@ -1,108 +1,123 @@
-{% extends "base2.html" %}
-
-{% block title %}AI Dashboard{% endblock %}
-
-{% block content %}
-<section class="ai-control-shell">
-
-  <aside class="ai-sidebar">
-    {% for agent in agents %}
-      <div class="ai-agent-card">
-        <div class="ai-agent-card-header">
-          <strong>
-            <span class="agent-status-dot status-{{ agent.status }}"></span>
-            {{ agent.name }}
-          </strong>
-
-          <span class="agent-status-badge status-{{ agent.status }}">
-              {{ agent.status }}
-          </span>
-        </div>
-
-        {% if agent.id in agent_locations %}
-          <p><strong>Activity:</strong> {{ agent_locations[agent.id].current_activity }}</p>
-          <p><strong>Tool:</strong> {{ agent_locations[agent.id].current_tool }}</p>
-        {% else %}
-          <p><strong>Activity:</strong> Not active yet</p>
-          <p><strong>Tool:</strong> None</p>
-        {% endif %}
-      </div>
+{% macro label(value) -%}{{ (value or 'unknown')|replace('_',' ')|capitalize if value else 'Unknown' }}{%- endmacro %}
+{% macro badge(value) -%}
+<span class="badge {{ 'ready' if value in ['available','online','completed','working'] else 'attention' if value in ['queued','pending','review','failed'] else '' }}">{{ label(value) }}</span>
+{%- endmacro %}
+{% set registry = (tools + email_tools)|unique(attribute='id')|list %}
+{% set steps = email_workflow.get('steps', []) %}
+{% set completed = steps|selectattr('status','equalto','completed')|list|length %}
+{% set names = {} %}
+{% for agent in agents %}{% set _ = names.update({agent.id: agent.name}) %}{% endfor %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Automation HQ · Changing Form Digital</title>
+  <link rel="icon" href="{{ url_for('static',filename='icons/favicon-32x32.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='css/hq.css') }}">
+  <script defer src="{{ url_for('static',filename='js/hq.js') }}"></script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to dashboard</a>
+<header>
+  <a class="brand" href="{{ url_for('home') }}">
+    <svg width="38" height="38" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+      <path d="M32 4H14Q4 4 4 15V21Q4 31 14 31H17V17H30M32 10H14Q10 10 10 15V21Q10 25 13 25M23 32V23H28"/>
+    </svg>
+    <span>Changing Form<small>Digital</small></span>
+  </a>
+  <nav aria-label="Dashboard">
+    <a href="#overview">Overview</a><a href="#work">Work</a><a href="#workflow">Workflow</a><a href="#tools">Tools</a><a href="#events">Events</a>
+  </nav>
+  <a class="action" href="{{ url_for('logout') }}">Sign out ↗</a>
+</header>
+<main id="overview">
+  {% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
+  <div class="row heading">
+    <div><small class="eyebrow">Changing Form Digital &nbsp; / &nbsp; Operations</small><h1>Automation HQ<span>.</span></h1></div>
+    <div class="refresh"><div>Saved snapshot<small>{{ system_state.last_update|default('No timestamp',true)|replace('_',' ') }}</small></div>
+    <a class="action" href="{{ url_for('ai_dashboard') }}">↻ Refresh</a></div>
+  </div>
+  <div class="metrics">
+    {% for title, value, target in [('Agents', agents|length,'agents'),('Tasks',tasks|length,'work'),('Awaiting review',review_queue|length,'reviews'),('Alerts',system_state.alerts|default('—'), 'events')] %}
+    <a href="#{{ target }}"><small>{{ title }}</small><strong>{{ value }}</strong><span aria-hidden="true">↘</span></a>
     {% endfor %}
-
-    <section class="ai-tool-summary">
-      <strong>Tools</strong>
-      <span>{{ available_tools|length }} known tools</span>
+  </div>
+  <div class="grid">
+    <section id="agents">
+      <div class="row"><h2>Agent network</h2>{{ badge(system_state.status) }}</div>
+      <div class="network">
+        {% include 'hq_orbit.html' %}
+        <div class="roster">
+          {% for agent in agents %}
+          {% set location = agent_locations.get(agent.id, {}) %}
+          <details name="agent" {% if loop.first %}open{% endif %}>
+            <summary><span class="serial">0{{ loop.index }}</span><b>{{ agent.name }}</b>{{ badge(agent.status) }}</summary>
+            <div class="detail">
+              <p>{{ agent.role }}</p>
+              <dl>
+              {% for key, value in [('Room',agent.room_name),('Station',location.get('current_location')),('Activity',location.get('current_activity')),('Tool',location.get('current_tool'))] %}
+                <div><dt>{{ key }}</dt><dd>{{ (value or '—')|replace('_',' ') }}</dd></div>
+              {% endfor %}
+              </dl>
+            </div>
+          </details>
+          {% else %}<p>No agents registered.</p>{% endfor %}
+        </div>
+      </div>
     </section>
-
-    <section class="ai-review-strip">
-      <strong>Review Queue</strong>
-
-      {% if review_queue %}
-        {% for item in review_queue %}
-          <div class="review-item">
-            <span>{{ item.title }}</span>
-          </div>
-        {% endfor %}
-      {% else %}
-        <span>No approvals waiting.</span>
+    <section id="work">
+      <div class="row"><h2>Work queue</h2><small>{{ label(system_state.mode) }}</small></div>
+      <h3 id="reviews">Review requests · {{ review_queue|length }}</h3>
+      {% for item in review_queue %}
+        <div class="entry">{{ item.title|default('Untitled request',true) }}</div>
+      {% else %}<p class="empty">No approvals waiting.</p>{% endfor %}
+      <h3>Dashboard tasks</h3>
+      {% for task in tasks %}
+        <div class="entry"><div><b>{{ task.title }}</b><p>{{ names.get(task.assigned_agent, task.assigned_agent) }}{% if task.tool %} · {{ task.tool|replace('_',' ') }}{% endif %}</p></div>{{ badge(task.status) }}</div>
+      {% else %}<p class="empty">No tasks recorded.</p>{% endfor %}
+      <p class="note">Read-only. The master agent’s saved work queue is separate.</p>
+    </section>
+    <section id="workflow">
+      {% if mail_summary is defined %}
+      <div class="row"><h2>Inbox review</h2><a class="action" href="{{ url_for('mail_review.inbox') }}">Open email agent ↗</a></div>
+      {% if mail_summary.error %}<p role="alert">Scan interrupted. Check the email worker.</p>{% endif %}
+      {% if mail_summary.last_scan %}
+        <p class="note">{{ mail_summary.mode }} · Last scan {{ mail_summary.last_scan|replace('T',' ')|replace('+00:00',' UTC') }}</p>
+        <div class="metrics">
+          {% for key in ['Important','Possible spam','Promotions','Approved'] %}
+          <a href="{{ url_for('mail_review.inbox',view=key) }}"><small>{{ key }}</small><strong>{{ mail_summary[key] }}</strong></a>
+          {% endfor %}
+        </div>
+      {% else %}<p class="note">Waiting for your first local Gmail scan.</p>{% endif %}
+      <p class="note">Checks at midnight, 6 AM, noon and 6 PM Eastern while the worker runs. The checklist below is maintained separately.</p>
       {% endif %}
+      <div class="row"><h2>Email workflow</h2><small>{{ label(email_workflow.current_phase) }} · {{ completed }}/{{ steps|length }} complete</small></div>
+      <ol>{% for step in steps %}<li><span class="serial">{{ '%02d'|format(loop.index) }}</span>{{ step.name }}{{ badge(step.status) }}</li>{% else %}<li>No workflow steps defined.</li>{% endfor %}</ol>
     </section>
-  </aside>
-
-  <main class="ai-workspace">
-    <section class="ai-room-canvas">
-      <div class="agent-room operations-room">
-        <div class="agent-token master-agent-token location-{{ agent_locations.master_agent.current_location }}">
-          <span>Master Agent</span>
-        </div>
-
-        <div class="map-room operations-console">
-          <span>Operations Console</span>
-        </div>
-
-        <div class="map-room operations-board">
-          <span>Operations Board</span>
-        </div>
-
-        <div class="map-room task-dispatch">
-          <span>Task Dispatch</span>
-        </div>
-
-        <div class="map-room approval-desk">
-          <span>Approval Desk</span>
-        </div>
-      </div>
-
-      <div class="agent-room email-room">
-        <div class="agent-token email-agent-token location-{{ agent_locations.email_agent.current_location }}">
-          <span>Email Agent</span>
-        </div>
-
-        <div class="map-room communications-department">
-          <span>Communications Department</span>
-        </div>
-
-        <div class="map-room inbox-monitor">
-          <span>Inbox Monitor</span>
-        </div>
-
-        <div class="map-room message-classifier">
-          <span>Message Classifier</span>
-        </div>
-
-        <div class="map-room priority-queue">
-          <span>Priority Queue</span>
-        </div>
-
-        <div class="map-room draft-desk">
-          <span>Draft Desk</span>
-        </div>
-      </div>
-
-
+    <section id="tools">
+      <div class="row"><h2>Tool registry</h2><small>{{ registry|selectattr('status','equalto','available')|list|length }} available</small></div>
+      <label id="filter-row" hidden>Show
+        <select id="filter"><option value="">All tools</option>
+        {% for state in registry|map(attribute='status')|unique %}<option value="{{ state }}">{{ label(state) }}</option>{% endfor %}
+        <option value="requires-approval">Requires approval</option></select>
+      </label>
+      {% for tool in registry %}
+        <details data-state="{{ tool.status }}" data-approval="{{ 'yes' if tool.requires_approval else 'no' }}">
+          <summary><b>{{ tool.name }}</b>{{ badge(tool.status) }}</summary>
+          <div class="detail"><p>{{ tool.description }}</p>{{ 'Approval required' if tool.requires_approval else 'No approval required' }}</div>
+        </details>
+      {% else %}<p>No tools registered.</p>{% endfor %}
+      <p id="no-tools" role="status" hidden>No matching tools.</p>
     </section>
-
-  </main>
-
-</section>
-{% endblock %}
+    <section id="events">
+      <div class="row"><h2>Event log</h2><small>{{ events|length }} recorded</small></div>
+      {% for event in events|reverse %}<div class="event"><small>{{ label(event.event_type) }}</small><span>{{ event.message }}</span></div>
+      {% else %}<p>No events recorded.</p>{% endfor %}
+    </section>
+  </div>
+  <footer><a href="{{ url_for('home') }}">← Public website</a><a href="#overview">Back to top ↑</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+def print_work_queue(work_queue):
+
+    for work_item in work_queue:
+        print("-" * 60)
+        print("Work ID:", work_item.work_id)
+        print("Work Type:", work_item.work_type)
+        print("Work Priority:", work_item.priority)
+        print("Risk Level:", work_item.risk_level)
+        print("Approval Required:", work_item.approval_required)
+        print("Clearance Required:", work_item.clearance_required)
+        print("Max Agent Workload:", work_item.max_agent_workload)
+        print("Current Agent Workload:", work_item.current_agent_workload)
+        print("Target Agent:", work_item.target_agent)
+        print("Assigned Department:", work_item.assigned_department)
+        print("Assigned Role:", work_item.assigned_role)
+        print("Assigned Agent State:", work_item.assigned_agent_state)
+        print("Assigned Agent Status:", work_item.assigned_agent_status)
+        print("Work Source:", work_item.source_department)
+        print("Work Target:", work_item.target_agent)
+        print("Work Action:", work_item.action)
+        print("Work Reason:", work_item.reason)
+        print("Work Status:", work_item.status)

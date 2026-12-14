@@ -1,0 +1,27 @@
+<figure class="study">
+  <svg viewBox="0 0 560 480" role="img" aria-label="A twisting tower of square floor plates drawn in perspective. Adjust the twist below.">
+    <defs>
+      <pattern id="grid" width="64" height="32" patternUnits="userSpaceOnUse">
+        <path d="M0 16 32 0 64 16 32 32Z" fill="none" stroke="#383c3b" stroke-width=".7"/>
+      </pattern>
+      <linearGradient id="copper"><stop stop-color="#ff7434"/><stop offset="1" stop-color="#ffb170"/></linearGradient>
+      <linearGradient id="slate"><stop stop-color="#212827"/><stop offset="1" stop-color="#47504f"/></linearGradient>
+      <path id="plate" fill-rule="evenodd" d="M-146 -146H146V146H-146Z M-62 -62H62V62H-62Z"/>
+      <path id="lines" d="M-146 -146L-62 -62M146 146L62 62M146 -146L62 -62M-146 146L-62 62M0 -146V-62M0 62V146M-146 0H-62M62 0H146"/>
+    </defs>
+    <rect width="560" height="480" fill="url(#grid)"/>
+    <path d="M38 45V420M522 45V420M280 0V480M0 240H560" stroke="#707674" stroke-dasharray="3 6"/>
+    {% for i in range(15) %}
+    {% set hot = i in [6,7,8] %}
+    <g transform="translate(280 {{ 365-i*18 }}) scale(1 .49)" stroke="{{ '#ff974e' if hot else '#b9c6bf' }}" stroke-width="1.6">
+      <g data-floor="{{ i }}" transform="rotate({{ 45+i*5 }})">
+        {% for y in [12,8,4] %}<use href="#plate" transform="rotate({{ -45-i*5 }}) translate(0 {{ y }}) rotate({{ 45+i*5 }})" fill="{{ '#aa4118' if hot else '#151919' }}" stroke-opacity=".48"/>{% endfor %}
+        <use href="#plate" fill="url(#{{ 'copper' if hot else 'slate' }})"/>
+        <use href="#lines" opacity=".54"/>
+      </g>
+    </g>
+    {% endfor %}
+    <g stroke="#e5e2d8"><path d="M30 45H46M38 37V53M514 45H530M522 37V53M30 420H46M38 412V428M514 420H530M522 412V428"/></g>
+  </svg>
+  <figcaption hidden><label for="twist">Fig. 01 &nbsp; / &nbsp; Twist</label><input id="twist" type="range" min="0" max="140" value="70" aria-label="Tower twist in degrees"><output for="twist">70°</output></figcaption>
+</figure>

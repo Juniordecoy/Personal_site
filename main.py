@@ -14,9 +14,12 @@ from ai_control_helpers import (
 from email_agent_helpers import load_email_agent_config, load_email_tools, load_email_agent_workflow
 
 from dotenv import load_dotenv
-load_dotenv()
+load_dotenv(r"E:\Python\secrets\changingform.env")
+
+from mail_review import mail_review
 
 app = Flask(__name__)
+app.register_blueprint(mail_review)
 app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY", "dev-key")
 
 class ContactForm(FlaskForm):
@@ -25,13 +28,21 @@ class ContactForm(FlaskForm):
     message = TextAreaField("Message", validators=[DataRequired(), Length(max=4000)])
     submit = SubmitField("Send Message")
 
-@app.route("/", methods=["GET","POST"])
+@app.route("/")
 def home():
     return render_template('index.html')
 
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
+@app.route("/lab")
+def lab():
+    return render_template("lab.html")
+
 @app.route("/services")
 def services():
-    return render_template("services.html")
+    return render_template("rates.html")
 
 @app.route("/work")
 def work():

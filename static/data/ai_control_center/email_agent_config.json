@@ -1,5 +1,6 @@
 {
-  "enabled": false,
+  "enabled": true,
+  "setup_status": "not_connected",
   "provider": "gmail_api",
   "mode": "read_only",
   "max_messages_per_scan": 10,
