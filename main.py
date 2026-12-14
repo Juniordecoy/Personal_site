@@ -18,6 +18,7 @@ load_dotenv(r"E:\Python\secrets\changingform.env")
 
 from mail_review import mail_review
 
+
 app = Flask(__name__)
 app.register_blueprint(mail_review)
 app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY", "dev-key")
