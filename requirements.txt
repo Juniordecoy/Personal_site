@@ -9,7 +9,7 @@ gunicorn==21.2.0
 # Data
 pandas==3.0.3
 matplotlib==3.11.0
-numpy==2.5.0
+numpy==2.4.6
 
 # Environment
 python-dotenv
